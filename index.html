@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    
+<div class="game">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✿</span>
+      <div>
+        <div class="brand-name" id="brandDisplay">ROSE BOUTIQUE</div>
+        <small>FASHION HOUSE</small>
+      </div>
+    </div>
+    <div class="money">
+      <span>Ваш баланс</span>
+      <strong id="money">₽ 3 000</strong>
+    </div>
+  </header>
+
+  <section class="welcome">
+    <div>
+      <div class="eyebrow">YOUR LITTLE FASHION EMPIRE</div>
+      <h1>Добро пожаловать<br>в свой <span>бутик!</span></h1>
+      <p>Создавай стиль, обслуживай клиентов и строй свою модную империю.</p>
+      <button class="light-btn" onclick="editNames()">⚙ Настроить бутик</button>
+    </div>
+    <div class="hero-art">
+      <div class="hero-circle"></div>
+      <div class="hero-emoji">🛍️</div>
+      <div class="hero-caption">made with love ♡</div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>✧ Уровень</span><strong id="level">1</strong></div>
+    <div class="stat"><span>♡ День</span><strong id="day">1</strong></div>
+    <div class="stat"><span>♧ Клиенты</span><strong id="served">0</strong></div>
+    <div class="stat"><span>★ Репутация</span><strong id="reputation">100%</strong></div>
+  </section>
+
+  <main>
+    <section class="panel work-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">DAILY ROUTINE</span><h2>Рабочий день</h2></div>
+        <span class="status" id="dayStatus">● Магазин закрыт</span>
+      </div>
+
+      <div class="timer-box">
+        <div><small>До закрытия бутика</small><div class="timer" id="dayTimer">07:00</div></div>
+        <div class="timer-icon">🕰️</div>
+      </div>
+      <div class="progress-bg"><div class="progress-fill" id="dayProgress"></div></div>
+      <div class="timer-description" id="dayDescription">Открой магазин и встречай покупателей!</div>
+
+      <div class="customer-heading">
+        <h3>Наши покупатели <span id="queueCount">0</span></h3>
+        <span class="subtle">Каждому — особое внимание ♡</span>
+      </div>
+
+      <div id="customers" class="customers">
+        <div class="empty-state">Покупатели скоро придут! 🌷</div>
+      </div>
+
+      <div class="employee-box" id="employeeBox">
+        <div class="employee-icon">👩🏻‍💼</div>
+        <div><strong id="employeeName">Ваш будущий помощник</strong><small id="employeeText">Доступно с 5 уровня</small></div>
+        <span class="employee-lock">🔒</span>
+      </div>
+
+      <button class="main-btn" id="startBtn" onclick="startDay()">Начать рабочий день ♡</button>
+    </section>
+
+    <section class="panel wheel-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">A LITTLE MAGIC</span><h2>Колесо удачи</h2></div>
+        <span class="daily-label">Ежедневно</span>
+      </div>
+      <p class="muted">Каждый день тебя ждёт подарок!</p>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer">▼</div>
+        <div class="wheel" id="wheel">
+          <div class="wheel-center">♡</div>
+          <span class="wheel-prize p1">₽500</span>
+          <span class="wheel-prize p2">BRAND</span>
+          <span class="wheel-prize p3">👗</span>
+        </div>
+      </div>
+      <button class="main-btn" id="spinBtn" onclick="spinWheel()">Крутить колесо ✨</button>
+      <div class="wheel-note" id="wheelNote">Одно вращение в день ♡</div>
+    </section>
+
+    <section class="panel catalog-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">FASHION COLLECTION</span><h2>Каталог одежды</h2></div>
+        <span class="daily-label">NEW SEASON</span>
+      </div>
+      <p class="muted">Изучай характеристики и открывай новые коллекции.</p>
+      <div class="filter-row">
+        <button class="filter active" onclick="filterProducts('Все',this)">Все</button>
+        <button class="filter" onclick="filterProducts('Кофты',this)">Кофты</button>
+        <button class="filter" onclick="filterProducts('Куртки',this)">Куртки</button>
+        <button class="filter" onclick="filterProducts('Штаны',this)">Штаны</button>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="panel expansion-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">DREAM BIG</span><h2>Развитие бутика</h2></div>
+      </div>
+      <div class="expansion-card">
+        <div class="expansion-art">🏬</div>
+        <div>
+          <h3>Расширение магазина</h3>
+          <p>Больше места, новые коллекции и больше покупателей!</p>
+          <strong id="expansionPrice">Стоимость: ₽ 5 000</strong>
+          <button class="small-btn" onclick="expandShop()">Расширить ♡</button>
+        </div>
+      </div>
+      <div class="expansion-card">
+        <div class="expansion-art">👗</div>
+        <div>
+          <h3>Каталог заказов</h3>
+          <p>Заказывай новые модели и бренды.</p>
+          <strong>Эксклюзивные коллекции</strong>
+          <button class="small-btn" onclick="openOrders()">Открыть каталог ♡</button>
+        </div>
+      </div>
+      <div class="expansion-card">
+        <div class="expansion-art">👩🏼‍💼</div>
+        <div>
+          <h3>Найм сотрудника</h3>
+          <p>С 5 уровня помощник будет обслуживать покупателей.</p>
+          <strong id="hirePrice">Доступно с 5 уровня</strong>
+          <button class="small-btn" id="hireBtn" onclick="hireEmployee()">Нанять ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel collection-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR ACHIEVEMENTS</span><h2>Моя коллекция</h2></div>
+      </div>
+      <div id="collection" class="collection">
+        <span class="empty-state">Здесь появятся твои бренды ♡</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>ROSE BOUTIQUE · DREAM · STYLE · LOVE ♡</footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="close" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+    <script src="/script.js"></script>
+  </body>
+
+</html>
